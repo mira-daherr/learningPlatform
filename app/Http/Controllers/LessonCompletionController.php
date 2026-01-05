@@ -7,27 +7,44 @@ use Illuminate\Http\Request;
 
 class LessonCompletionController extends Controller
 {
-    public function index() {
-        return LessonCompletion::with('lesson', 'user')->get();
-    }
-
-    public function store(Request $request) {
-        $data = $request->validate([
-            'lessonId' => 'required|exists:lessons,id',
-            'userId' => 'required|exists:users,id',
+    public function store(Request $request)
+    {
+        $request->validate([
+            'lessonId' => 'required|exists:lessons,id'
         ]);
 
-        $completion = LessonCompletion::create($data);
-        return response()->json($completion, 201);
+        $completion = LessonCompletion::firstOrCreate(
+            [
+                'lessonId' => $request->lessonId,
+                'userId' => auth()->id(),
+            ],
+            [
+                'completedDate' => now(),
+            ]
+        );
+
+        return response()->json([
+            'message' => 'Lesson marked as completed',
+            'data' => $completion
+        ], 201);
     }
 
-    public function show($id) {
-        return LessonCompletion::with('lesson', 'user')->findOrFail($id);
+    public function index()
+    {
+        return LessonCompletion::all();
     }
 
-    public function destroy($id) {
-        $completion = LessonCompletion::findOrFail($id);
-        $completion->delete();
-        return response()->json(['message' => 'Lesson completion deleted']);
+    public function show($id)
+    {
+        return LessonCompletion::findOrFail($id);
+    }
+
+    public function destroy($id)
+    {
+        LessonCompletion::findOrFail($id)->delete();
+
+        return response()->json([
+            'message' => 'Deleted successfully'
+        ]);
     }
 }

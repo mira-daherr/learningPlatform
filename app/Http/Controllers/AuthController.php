@@ -14,7 +14,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6',
-            'role' => 'required|in:student,teacher,admin',
+            'role' => 'required|in:student,instructor,admin',
         ]);
 
         $user = User::create([
@@ -43,6 +43,8 @@ class AuthController extends Controller
         }
 
         $token = $user->createToken('api-token')->plainTextToken;
+         $user->status = 'login';
+         $user->save();
 
         return response()->json([
             'token' => $token,
@@ -50,10 +52,19 @@ class AuthController extends Controller
         ], 200);
     }
 
-    public function logout(Request $request)
-    {
+   public function logout(Request $request)
+{
+    $user = $request->user(); 
+    if ($user) {
+        $user->status = 'logout';
+        $user->save();
+
         $request->user()->currentAccessToken()->delete();
 
         return response()->json(['message' => 'Logged out successfully'], 200);
     }
+
+    return response()->json(['message' => 'No user found'], 400);
+}
+
 }
