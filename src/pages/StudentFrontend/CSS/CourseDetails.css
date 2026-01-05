@@ -1,0 +1,260 @@
+/* CourseDetails.css - Enhanced Version */
+
+.course-details-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.course-details-page h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.course-details-page p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  opacity: 0.95;
+}
+
+.course-details-page h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  margin-top: 40px;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Lessons Table Container */
+.table-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-x: auto;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Lessons Table */
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  color: #333;
+}
+
+.lesson-table th,
+.lesson-table td {
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.lesson-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.lesson-table thead th {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lesson-table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lesson-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.lesson-table tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.lesson-table tbody tr:hover {
+  background: rgba(102, 126, 234, 0.08);
+  transform: scale(1.01);
+}
+
+.lesson-table td {
+  font-size: 15px;
+}
+
+.lesson-table a {
+  color: #764ba2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.lesson-table a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: #667eea;
+  transition: width 0.3s ease;
+}
+
+.lesson-table a:hover {
+  color: #667eea;
+}
+
+.lesson-table a:hover::after {
+  width: 100%;
+}
+
+/* Back Button */
+.back-button {
+  display: inline-block;
+  margin-bottom: 30px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .course-details-page h1 {
+    font-size: 36px;
+  }
+
+  .course-details-page h2 {
+    font-size: 26px;
+  }
+
+  .lesson-table th,
+  .lesson-table td {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .course-details-page {
+    padding: 40px 15px;
+  }
+
+  .course-details-page h1 {
+    font-size: 30px;
+  }
+
+  .course-details-page p {
+    font-size: 16px;
+  }
+
+  .course-details-page h2 {
+    font-size: 24px;
+  }
+
+  .lesson-table th,
+  .lesson-table td {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .lesson-table thead th {
+    font-size: 13px;
+  }
+
+  .table-container {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-details-page {
+    padding: 30px 12px;
+  }
+
+  .course-details-page h1 {
+    font-size: 26px;
+  }
+
+  .course-details-page p {
+    font-size: 15px;
+  }
+
+  .course-details-page h2 {
+    font-size: 22px;
+  }
+
+  .lesson-table th,
+  .lesson-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .lesson-table thead th {
+    font-size: 12px;
+  }
+
+  /* Stack table on very small screens */
+  .lesson-table thead {
+    display: none;
+  }
+
+  .lesson-table,
+  .lesson-table tbody,
+  .lesson-table tr,
+  .lesson-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .lesson-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lesson-table td {
+    text-align: right;
+    padding: 12px;
+    position: relative;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .lesson-table td:last-child {
+    border-bottom: none;
+  }
+
+  .lesson-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    font-weight: 600;
+    color: #667eea;
+  }
+
+  .back-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

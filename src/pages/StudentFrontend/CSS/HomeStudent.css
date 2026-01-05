@@ -1,0 +1,174 @@
+
+.home-student-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 20px; /* space for navbar */
+}
+
+
+.logout-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+}
+
+.logout-icon {
+  font-size: 16px;
+}
+
+
+.welcome-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 100px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  color: white;
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: fadeInDown 0.8s ease;
+}
+
+.welcome-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeInLeft 0.8s ease;
+}
+
+.highlight {
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+.welcome-description {
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.95;
+  max-width: 550px;
+  animation: fadeInLeft 0.8s ease 0.2s backwards;
+}
+
+/* Illustration */
+.welcome-illustration {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInRight 0.8s ease;
+}
+
+.illustration-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle-1 { width: 450px; height: 450px; animation-delay: 0s; }
+.circle-2 { width: 350px; height: 350px; animation-delay: 1s; }
+.circle-3 { width: 250px; height: 250px; animation-delay: 2s; }
+
+.illustration-icon {
+  font-size: 120px;
+  z-index: 10;
+  animation: rotate 20s linear infinite;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .welcome-section { grid-template-columns: 1fr; padding: 80px 40px; gap: 60px; }
+  .welcome-title { font-size: 48px; }
+  .welcome-illustration { height: 400px; }
+  .circle-1 { width: 350px; height: 350px; }
+  .circle-2 { width: 280px; height: 280px; }
+  .circle-3 { width: 210px; height: 210px; }
+  .illustration-icon { font-size: 100px; }
+}
+
+@media (max-width: 768px) {
+  .welcome-section { padding: 60px 24px; }
+  .welcome-title { font-size: 36px; }
+  .welcome-description { font-size: 16px; }
+  .welcome-illustration { height: 300px; }
+  .circle-1 { width: 280px; height: 280px; }
+  .circle-2 { width: 220px; height: 220px; }
+  .circle-3 { width: 160px; height: 160px; }
+  .illustration-icon { font-size: 80px; }
+}
+
+@media (max-width: 480px) {
+  .welcome-section { padding: 40px 20px; }
+  .welcome-title { font-size: 28px; }
+  .welcome-description { font-size: 15px; }
+  .welcome-illustration { height: 250px; }
+  .circle-1 { width: 230px; height: 230px; }
+  .circle-2 { width: 180px; height: 180px; }
+  .circle-3 { width: 130px; height: 130px; }
+  .illustration-icon { font-size: 60px; }
+}
